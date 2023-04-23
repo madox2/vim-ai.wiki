@@ -37,7 +37,7 @@ function formatMonth(date) {
 }
 ```
 
-You can simply command `:AIE complete TODO comment`
+You can simply run command `:AIE complete TODO comment`
 
 ### Initialize chat with a prompt
 
