@@ -23,6 +23,7 @@ Feel free to share your prompts and let's all improve together!
 <>:AIE simplify
  <>:AI explain
  <>:AI find bugs and code smells
+ <>:AI complete a TODO comment
  <>:AI generate a unit test
  <>:AI create docummentation for this function
    :AI generate 5 sample users, store it python array

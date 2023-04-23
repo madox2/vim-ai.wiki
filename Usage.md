@@ -21,6 +21,24 @@ What generally works is:
 - Increasing the temperature parameter, e.g.: `:let g:vim_ai_edit['options']['temperature'] = 0.9`
 - If `:AI` and `:AIE` do not provide an alternative, run and redo the prompt in the chat `:AIC`, which by default, has a higher temperature
 
+### Complete a block of code
+
+Sometimes it is needed for more context for the best quality completions.
+Often it helps to put code both below and/or after the cursor.
+You can put a comment to the code where the completion should take place.
+For example, whith the code below selected:
+
+```javascript
+import moment from 'moment';
+
+function formatMonth(date) {
+  // TODO: display invalid dates as N/A
+  return moment(date).format('MM-YYYY');
+}
+```
+
+You can simply command `:AIE complete TODO comment`
+
 ### Initialize chat with a prompt
 
 Like with `:AI` and `:AIE`, the combination of instructions and selection works with the `:AIC` command.
