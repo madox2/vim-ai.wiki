@@ -27,3 +27,25 @@ function! GitCommitMessageFn()
 endfunction
 command! GitCommitMessage call GitCommitMessageFn()
 ```
+
+### Add programming language to the prompt
+
+**Usage:** Run `<selection>?:AIS {instruction}?`
+
+In code prompts, it is useful to put information about the programming language, for example `:AI generate a hello world method in Java`. This custom command, reads this information from the file type and prepends it to the instruction automatically. Therefore, the usage might be more convenient: `:AIS generate a hello world method`.
+
+```vim
+" custom command adding filetype to the instruction
+function! AISyntaxFn(range, ...) range
+  let l:instruction = "programming language is " . &filetype
+  if a:0
+    let l:instruction = l:instruction . " - " . a:1
+  endif
+  if a:range
+    '<,'>call vim_ai#AIRun(a:range, {}, l:instruction)
+  else
+    call vim_ai#AIRun(a:range, {}, l:instruction)
+  endif
+endfunction
+command! -range -nargs=? AISyntax <line1>,<line2>call AISyntaxFn(<range>, <f-args>)
+```
