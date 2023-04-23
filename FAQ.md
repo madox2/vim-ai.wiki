@@ -1,5 +1,3 @@
-## FAQ
-
 ### How does vim-ai use AI?
 
 vim-ai uses OpenAI's API to generate responses.

@@ -1,5 +1,3 @@
-In this section, you will find configuration tips.
-
 ### How to reuse Chat Across Vim Sessions
 
 In case you would like to restore the same conversation from the file, here's how to configure it:

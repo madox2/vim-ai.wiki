@@ -1,5 +1,3 @@
-In this section, you will find usage tips.
-
 Related documentation:
 - https://github.com/madox2/vim-ai#usage
 

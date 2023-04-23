@@ -43,9 +43,11 @@ Feel free to share your prompts and let's all improve together!
 <>:AIE make a fetch request from this curl command
 ```
 
-### Natural language
+#### Natural language
 
 ```
+<>:AIE fix grammar and spelling
+<>:AIE reformulate
 <>:AIE create a markdown documentation from the bullet point list
  <>:AI what is the sentiment of this text?
    :AI write a promotion text for my product that does this and that
