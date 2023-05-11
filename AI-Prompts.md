@@ -5,8 +5,8 @@ This is a collection of prompts and tips on how to use them in AI commands.
 In most cases, a simple prompt like `:AI check this code for bugs` works just fine, but sometimes the response is not what is expected.
 Here are a few tips that might help:
 
-- Add more context to the prompt, e.g.: `AI check this Rust code for bugs and code spells`
-- Try a different model/command, e.g.: `AIC check this Rust code for bugs and code spells`
+- Add more context to the prompt, e.g.: `AI check this Rust code for bugs and code smells`
+- Try a different model/command, e.g.: `AIC check this Rust code for bugs and code smells`
 - Get an alternative suggestion by running `:AIR`
 
 ### Prompts
