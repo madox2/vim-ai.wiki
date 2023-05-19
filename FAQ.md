@@ -20,4 +20,7 @@ No, unless you have explicitly selected and included the code in a prompt.
 
 ### Syntax highlighting in telescope previews
 
+Add to your vim config:
+```
 lua require'plenary.filetype'.add_table({extension = {['aichat'] = 'markdown'}})
+```
