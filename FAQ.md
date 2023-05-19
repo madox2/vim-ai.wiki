@@ -17,3 +17,7 @@ vim-ai shares prompts, which include instructions and visually selected code, an
 ### Is content of files shared?
 
 No, unless you have explicitly selected and included the code in a prompt.
+
+### Syntax highlighting in telescope previews
+
+lua require'plenary.filetype'.add_table({extension = {['aichat'] = 'markdown'}})
