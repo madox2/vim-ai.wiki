@@ -12,7 +12,7 @@ Related documentation:
 ```vim
 " custom command suggesting git commit message, takes no arguments
 function! GitCommitMessageFn()
-  let l:diff = system('git --no-pager diff --staged')
+  let l:diff = system('git --no-pager diff ' . (&l:filetype ==# 'gitcommit' ? 'HEAD~1' : '--staged'))
   let l:prompt = "generate a short commit message from the diff below:\n" . l:diff
   let l:range = 0
   let l:config = {
