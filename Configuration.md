@@ -23,4 +23,4 @@ let g:vim_ai_chat = {
 \}
 ```
 
-You can store converhttps://github.com/madox2/vim-ai/wiki/Configuration/_editsations in `.aichat` files and open them later if you need to work with multiple chat sessions, having your own prompt templates, etc.
+You can store conversations in `.aichat` files and open them later if you need to work with multiple chat sessions, having your own prompt templates, etc.
