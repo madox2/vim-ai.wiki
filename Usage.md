@@ -26,7 +26,7 @@ What generally works is:
 Sometimes it is needed for more context for the best quality completions.
 Often it helps to put code both below and/or after the cursor.
 You can put a comment to the code where the completion should take place.
-For example, whith the code below selected:
+For example, with the code below selected:
 
 ```javascript
 import moment from 'moment';
