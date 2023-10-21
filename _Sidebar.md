@@ -2,7 +2,7 @@
 - [Guides](Guides)
   - [Usage](Usage)
   - [Configuration](Configuration)
-  - [Custom Engines](Custom-engines)
+  - [Custom APIs](Custom-APIs)
 - [Prompts](Prompts)
   - [AI Prompts](AI-prompts)
   - [Chat Prompts](Chat-Prompts)
