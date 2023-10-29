@@ -53,7 +53,7 @@ function s:AIChatJump2Section( cnt, dir, vis )
   endwhile
 endfunction
 
-augroup epnAI
+augroup VimAI
   autocmd!
   autocmd FileType aichat call s:AIChatSetupJump2Section()
 augroup end
