@@ -38,13 +38,14 @@ function! s:AIChatSetupJump2Section()
   xnoremap <buffer><silent> [[ :<c-u>call <SID>AIChatJump2Section( v:count1, 'b', 1)<CR>
   onoremap <buffer><silent> ]] :<c-u>normal ]]<CR>
   onoremap <buffer><silent> [[ :<c-u>normal [[<CR>
-
+  let b:undo_ftplugin .= '|sil! nunmap <buffer> [[|sil! nunmap <buffer> ]]|sil! xunmap <buffer> [[|sil! xunmap <buffer> ]]'
   " From https://github.com/plasticboy/vim-markdown/issues/282#issuecomment-725909968
   xnoremap <buffer><silent> ic :<C-U>call <SID>AIChatBlockTextObj('i')<CR>
   onoremap <buffer><silent> ic :<C-U>call <SID>AIChatBlockTextObj('i')<CR>
 
   xnoremap <buffer><silent> ac :<C-U>call <SID>AIChatBlockTextObj('a')<CR>
   onoremap <buffer><silent> ac :<C-U>call <SID>AIChatBlockTextObj('a')<CR>
+  let b:undo_ftplugin .= '|sil! ounmap <buffer> ic|sil! ounmap <buffer> ac|sil! xunmap <buffer> ic|sil! xunmap <buffer> ac'
 endfunction
 
 function s:AIChatJump2Section( cnt, dir, vis )
@@ -78,9 +79,49 @@ function s:AIChatBlockTextObj(type) abort
   execute 'normal! `<V`>'
 endfunction
 
-
 augroup VimAI
   autocmd!
   autocmd FileType aichat call s:AIChatSetupJump2Section()
 augroup end
+```
+
+### How to fold questions and their answers
+
+Folding makes navigation even easier. This code inside `~/.vim/after/ftplugin/aichat.vim` (where `~/.vim` is `%USERPROFILE/vimfiles` on Microsoft Windows` lets you fold your questions in an AIChat window:
+
+```vim
+if has("folding")
+  setlocal foldexpr=AIChatFold()
+  setlocal foldmethod=expr
+  setlocal foldtext=AIChatFoldText()
+  if exists('b:undo_ftplugin')
+    let b:undo_ftplugin .= "|setl foldexpr< foldmethod< foldtext<"
+  else
+    let b:undo_ftplugin  = "|setl foldexpr< foldmethod< foldtext<"
+  endif
+endif
+
+" The rest of the file needs to be :sourced only once per session.
+if exists('s:loaded_functions') || &cp
+  finish
+endif
+let s:loaded_functions = 1
+
+function! AIChatFold() abort
+  let line = getline(v:lnum)
+
+  if line =~# '^>>> user$'
+    return ">" . match(line, ' ')
+  endif
+
+  return "="
+endfunction
+
+function! AIChatFoldText() abort
+  let nextline = getline(v:foldstart + 2)
+  let title = nextline
+  let foldsize = (v:foldend - v:foldstart + 1)
+  let linecount = '['.foldsize.' lines]'
+  return title.' '.linecount
+endfunction
 ```
