@@ -48,7 +48,7 @@ function! s:AIChatSetupJump2Section()
   let b:undo_ftplugin .= '|sil! ounmap <buffer> ic|sil! ounmap <buffer> ac|sil! xunmap <buffer> ic|sil! xunmap <buffer> ac'
 endfunction
 
-function s:AIChatJump2Section( cnt, dir, vis )
+function s:AIChatJump2Section( cnt, dir, vis ) abort
   if a:vis
     normal! gv
   endif
@@ -108,13 +108,7 @@ endif
 let s:loaded_functions = 1
 
 function! AIChatFold() abort
-  let line = getline(v:lnum)
-
-  if line =~# '^>>> user$'
-    return ">" . match(line, ' ')
-  endif
-
-  return "="
+  return getline(v:lnum) =~# '^>>> user$' ? '>1' : '='
 endfunction
 
 function! AIChatFoldText() abort
