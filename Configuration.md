@@ -85,6 +85,26 @@ augroup VimAI
 augroup end
 ```
 
+Adding the following code in `~/.vim/after/ftplugin/aichat.vim` (where `~/.vim` is `%USERPROFILE/vimfiles` on Microsoft Windows` lets you switch between opening and closing markdown and `aichat` tags (`>>>` and `<<<`) in an AIChat window provided that `matchit` is enabled (by adding `packadd! matchit` to your `vimrc`; see `:help matchit-install`):
+
+```vim
+" add markdown pairs and >>> / <<<
+setlocal matchpairs-=<:>
+let b:match_words = &l:matchpairs .
+      \ ',' . '\%(^\|[ (/]\)\@<="' . ':' . '"\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=''' . ':' . '''\ze\%($\|[ )/.\,;\:?!\-]\)'
+let b:match_words .=
+      \ ',' . '\%(^\|[ (/]\)\@<=\*[^*]' . ':' . '[^*]\@<=\*\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=\*\*' . ':' . '\*\*\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=\*\*\*' . ':' . '\*\*\*\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=_[^_]' . ':' . '[^_]\@<=_\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=__' . ':' . '__\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=___' . ':' . '___\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|[ (/]\)\@<=`[^`]' . ':' . '[^`]\@<=`\ze\%($\|[ )/.\,;\:?!\-]\)' .
+      \ ',' . '\%(^\|\s\)\@<=```\%(\w\+\)$' . ':' . '\%(^\|\s\)\@<=```\ze$' .
+      \ ',' . '^>>>\s' . ':' . '^<<<\ze\s'
+```
+
 ### How to fold questions and their answers
 
 Folding makes navigation even easier. This code inside `~/.vim/after/ftplugin/aichat.vim` (where `~/.vim` is `%USERPROFILE/vimfiles` on Microsoft Windows` lets you fold your questions in an AIChat window:
