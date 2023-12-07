@@ -3,6 +3,8 @@ This is a collection of custom commands that can be implemented using exposed vi
 Related documentation:
 - https://github.com/madox2/vim-ai#custom-commands
 
+[Aliases](https://github.com/Konfekt/vim-alias) are a simple and effective way to run `:AI` specific prompts (or, using the `-range` option, also `:AIEdit`).
+
 ### Suggest a git commit message
 
 **Usage:** Run `:GitCommitMessage`
