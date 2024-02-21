@@ -38,16 +38,16 @@ In code prompts, it is useful to put information about the programming language,
 
 ```vim
 " custom command adding filetype to the instruction
-function! AISyntaxFn(range, ...) range
+function! AISyntaxFn(is_selection, ...) range
   let l:instruction = "programming language is " . &filetype
   if a:0
     let l:instruction = l:instruction . " - " . a:1
   endif
   if a:range
-    '<,'>call vim_ai#AIRun(a:range, {}, l:instruction)
+    '<,'>call vim_ai#AIRun(a:is_selection, {}, l:instruction)
   else
-    call vim_ai#AIRun(a:range, {}, l:instruction)
+    exe a:firstline . ',' . a:lastline . 'call vim_ai#AIRun(a:is_selection, {}, l:instruction)'
   endif
 endfunction
-command! -range -nargs=? AISyntax <line1>,<line2>call AISyntaxFn(<range>, <f-args>)
+command! -range -nargs=? AISyntax <line1>,<line2>call AISyntaxFn(mode() =~? 'v', <f-args>)
 ```
