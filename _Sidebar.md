@@ -7,5 +7,6 @@
   - [AI Prompts](AI-prompts)
   - [Chat Prompts](Chat-Prompts)
   - [Custom Commands](Custom-commands)
+  - [Custom Role Source](custom-role-source)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
