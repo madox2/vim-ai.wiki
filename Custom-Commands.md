@@ -25,7 +25,7 @@ function! GitCommitMessageFn()
   \    "temperature": 1,
   \  },
   \}
-  call vim_ai#AIRun(l:range, l:config, l:prompt)
+  call vim_ai#AIRun(l:config, l:prompt)
 endfunction
 command! GitCommitMessage call GitCommitMessageFn()
 ```
@@ -38,16 +38,12 @@ In code prompts, it is useful to put information about the programming language,
 
 ```vim
 " custom command adding filetype to the instruction
-function! AISyntaxFn(is_selection, ...) range
+function! AISyntaxFn(...) range
   let l:instruction = "programming language is " . &filetype
   if a:0
     let l:instruction = l:instruction . " - " . a:1
   endif
-  if a:range
-    '<,'>call vim_ai#AIRun(a:is_selection, {}, l:instruction)
-  else
-    exe a:firstline . ',' . a:lastline . 'call vim_ai#AIRun(a:is_selection, {}, l:instruction)'
-  endif
+  exe a:firstline . ',' . a:lastline . 'call vim_ai#AIRun({}, l:instruction)'
 endfunction
-command! -range -nargs=? AISyntax <line1>,<line2>call AISyntaxFn(mode() =~? 'v', <f-args>)
+command! -range -nargs=? AISyntax <line1>,<line2>call AISyntaxFn(<f-args>)
 ```
