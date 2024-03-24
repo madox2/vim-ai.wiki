@@ -19,6 +19,8 @@ let g:vim_ai_chat = {
 
 ### [FastChat](https://github.com/lm-sys/FastChat)
 
+### [LocalAI](https://github.com/mudler/LocalAI)
+
 ### [Azure OpenAI Service](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview)
 
 ### [Mozilla-Ocho/llamafile](https://justine.lol/oneliners/)
