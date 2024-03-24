@@ -21,6 +21,8 @@ let g:vim_ai_chat = {
 
 ### [LocalAI](https://github.com/mudler/LocalAI)
 
+### [LittleLLM](https://github.com/BerriAI/litellm)
+
 ### [Azure OpenAI Service](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview)
 
 ### [Mozilla-Ocho/llamafile](https://justine.lol/oneliners/)
