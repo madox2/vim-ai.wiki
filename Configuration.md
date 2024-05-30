@@ -102,6 +102,8 @@ let b:match_words =
       \ ',' . '\%(^\|[ (/]\)\zs`[^` ]' . ':' . '[^` ]\zs`\ze\%($\|[ )/.\,;\:?!\-]\)' .
       \ ',' . '\%(^\|\s\)\zs```\w\+$' . ':' . '\%(^\|\s\)\zs```\ze$' .
       \
+      \ ',' . '^>>>\s' . ':' . '^<<<\ze\s' .
+      \
       \ ',' . get(b:, 'match_words', &l:matchpairs)
 ```
 
@@ -138,4 +140,10 @@ function! AIChatFoldText() abort
   let linecount = '['.foldsize.' lines]'
   return title.' '.linecount
 endfunction
+```
+
+### How to let the AI explain selected terms
+
+```vim
+setlocal keywordprg=:AIChat\ Please\ explain\ this\ term\ briefly:
 ```
