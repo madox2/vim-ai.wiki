@@ -3,3 +3,4 @@ In this section, you will find tips and prompts on how to talk to the AI models,
 - [AI Prompts](AI-prompts)
 - [Chat Prompts](Chat-Prompts)
 - [Custom Commands](Custom-commands)
+- [Custom Source](custom-role-source)
