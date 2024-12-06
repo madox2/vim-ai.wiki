@@ -1,5 +1,30 @@
 To configure vim-ai to use a different API, it have to be OpenAI-compatible. Here is a list of cool projects/services providing such APIs:
 
+### [OpenRouter](https://openrouter.ai/)
+
+```vim
+let g:vim_ai_chat = {
+\  "options": {
+\    "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+\    "model": "meta-llama/llama-3.3-70b-instruct",
+\  },
+\}
+let g:vim_ai_complete = {
+\  "options": {
+\    "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+\    "model": "meta-llama/llama-3.3-70b-instruct",
+\  },
+\}
+let g:vim_ai_edit = {
+\  "options": {
+\    "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+\    "model": "meta-llama/llama-3.3-70b-instruct",
+\  },
+\}
+```
+
+### [LiteLLM](https://github.com/BerriAI/litellm)
+
 ### [llama-cpp-python](https://github.com/abetlen/llama-cpp-python)
 
 ```sh
@@ -64,8 +89,6 @@ let g:vim_ai_edit = s:vim_ai_edit_config
 ### [FastChat](https://github.com/lm-sys/FastChat)
 
 ### [LocalAI](https://github.com/mudler/LocalAI)
-
-### [LittleLLM](https://github.com/BerriAI/litellm)
 
 ### [Azure OpenAI Service](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview)
 
