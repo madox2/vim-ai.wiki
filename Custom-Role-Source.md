@@ -41,6 +41,7 @@ function! VimAIGetRoles() abort
   " convert this Vim dictionary to Vim-ai config dictionary
   for role in keys(roles)
     let roles[role].options = {}
+
     if has_key(roles[role], 'model')
       " only keep OpenAI models
       if roles[role].model =~# '\v^openai:'
@@ -51,23 +52,13 @@ function! VimAIGetRoles() abort
     if has_key(roles[role], 'temperature')
       let roles[role].options.temperature = roles[role].temperature
       unlet roles[role].temperature
-    endif
-    if has_key(roles[role], 'prompt')
-      let roles[role].options.initial_prompt = ">>> system\n"..roles[role].prompt
-      unlet roles[role].prompt
+    " override temperature to default value for OpenAI's O1/3... models as
+    " these do not support temperature
+    elseif has_key(roles[role].options, 'model') && roles[role].options.model =~# '^o[1-9]'
+      let roles[role].options.temperature = 1
     endif
   endfor
 
-  " special case for roles using the O1 model as it
-  " - neither accepts system prompt
-  " - nor support streaming
-  for role in keys(roles)
-    if has_key(roles[role].options, 'model') && roles[role].options.model ==# 'o1'
-      let roles[role].options.streaming = '0'
-      let roles[role].options.initial_prompt =
-            \ substitute(roles[role].options.initial_prompt, '>>> system\n', '>>> user\n', '')
-    endif
-  endfor
   return roles
 endfunction
 ```
