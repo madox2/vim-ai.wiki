@@ -1,5 +1,13 @@
 To configure vim-ai to use a different API, it have to be OpenAI-compatible. Here is a list of cool projects/services providing such APIs:
 
+### [Lambda Inference](https://lambdalabs.com/inference)
+
+See Lambda's tutorial on
+[Integrating the Lambda Inference API into Vim](https://docs.lambdalabs.com/education/programming/vim-ai-inference-api/).
+You can apply for
+[free credits](https://lambdalabs.com/vim-ai-tutorial-cloud-credit) to try
+vim-ai using the Lambda Inference API.
+
 ### [OpenRouter](https://openrouter.ai/)
 
 ```vim
