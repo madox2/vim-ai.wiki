@@ -7,6 +7,22 @@ Related documentation:
 
 ### Suggest a git commit message
 
+Define custom role:
+
+```ini
+[git-commit-message]
+options.initial_prompt =
+  >>> user
+
+  Suggest one-line conventional git commit message
+
+  >>> exec
+
+  git diff HEAD
+```
+
+Alternatively use custom command:
+
 **Usage:** Run `:GitCommitMessage`
 
 **Tip:** Run `:AIR` or hit your keyboard shortcut to redo AI command and get an alternative suggestion.
