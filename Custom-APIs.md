@@ -100,4 +100,28 @@ let g:vim_ai_edit = s:vim_ai_edit_config
 
 ### [Azure OpenAI Service](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview)
 
+To use Azure OpenAI, you can use a custom `endpoint_url` with, e.g.,
+```vim
+let g:vim_ai_chat = {
+\  "provider": "openai",
+\  "prompt": "",
+\  "options": {
+\    "endpoint_url": "https://<Azure OpenAI Instance Name>.openai.azure.com/openai/deployments/<Deployment Name>/chat/completions?api-version=<API verion>",
+...
+\ }
+```
+This will use the API-key provided in `$OPENAI_API_KEY`
+
+If you cannot use `$OPENAI_API_KEY` for the Azure key, e.g., because you need vanilla OpenAI at the same time, you can use a custom `token_load_fn` to load the token from another environment variable, e.g.,
+```vim
+let g:vim_ai_chat = {
+\  "provider": "openai",
+\  "prompt": "",
+\  "options": {
+\    "endpoint_url": "https://<Azure OpenAI Instance Name>.openai.azure.com/openai/deployments/<Deployment Name>/chat/completions?api-version=<API verion>",
+\    "token_load_fn": "echo $AZURE_OPENAI_API_KEY",
+...
+\ }
+```
+
 ### [Mozilla-Ocho/llamafile](https://justine.lol/oneliners/)
