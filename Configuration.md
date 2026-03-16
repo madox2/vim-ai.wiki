@@ -85,7 +85,7 @@ augroup VimAI
 augroup end
 ```
 
-Adding the following code in `~/.vim/after/ftplugin/aichat.vim` (where `~/.vim` is `%USERPROFILE/vimfiles` on Microsoft Windows` lets you switch between opening and closing markdown and `aichat` tags (`>>>` and `<<<`) in an AIChat window provided that `matchit` is enabled (by adding `packadd! matchit` to your `vimrc`; see `:help matchit-install`):
+Adding the following code in `~/.vim/after/ftplugin/aichat.vim` (where `~/.vim` is `%USERPROFILE/vimfiles` on Microsoft Windows lets you switch between opening and closing markdown and `aichat` tags (`>>>` and `<<<`) in an AIChat window provided that `matchit` is enabled (by adding `packadd! matchit` to your `vimrc`; see `:help matchit-install`):
 
 ```vim
 " add markdown pairs and >>> / <<<
